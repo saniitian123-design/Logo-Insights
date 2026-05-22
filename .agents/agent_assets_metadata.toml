@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "TpGCBcnn711l8qmC-T6fu"
+uri = "file://artifacts/divyora/public/assets/saree-1.png"
+type = "image"
+title = "Banarasi Saree"
+
+[[generated]]
+id = "W3kasCFnPfZsS_qU-7Ob_"
+uri = "file://artifacts/divyora/public/assets/saree-2.png"
+type = "image"
+title = "Kanjivaram Saree"
+
+[[generated]]
+id = "szLDL58PP6cpP3bT3PuLE"
+uri = "file://artifacts/divyora/public/assets/saree-3.png"
+type = "image"
+title = "Bridal Saree"
+
+[[generated]]
+id = "6O4mLbu4Sbkc2ee3-Ah3t"
+uri = "file://artifacts/divyora/public/assets/jewel-1.png"
+type = "image"
+title = "Bridal Necklace"
+
+[[generated]]
+id = "PDSALSSPfgi2wt909AkZD"
+uri = "file://artifacts/divyora/public/assets/jewel-2.png"
+type = "image"
+title = "Kundan Earrings"
+
+[[generated]]
+id = "um44Hw2wDqae0wNoi0yQI"
+uri = "file://artifacts/divyora/public/assets/jewel-3.png"
+type = "image"
+title = "Temple Bangles"
+
+[[generated]]
+id = "G5mJAZnD23CAzEPeWAMKd"
+uri = "file://artifacts/divyora/public/assets/skin-1.png"
+type = "image"
+title = "Skincare Kit"
+
+[[generated]]
+id = "AYuHoHiXBgWet75rhTUXV"
+uri = "file://artifacts/divyora/public/assets/ai-studio.png"
+type = "image"
+title = "AI Virtual Studio"
+
+[[generated]]
+id = "-RStQ7SRPM8Ogayq1dJTD"
+uri = "file://artifacts/divyora/public/assets/craft-1.png"
+type = "image"
+title = "Handicraft Brass"
+
+[[generated]]
+id = "R-jtKsst7y7b7aKby-CC-"
+uri = "file://artifacts/divyora/public/assets/model-1.png"
+type = "image"
+title = "Celebrity Model"
