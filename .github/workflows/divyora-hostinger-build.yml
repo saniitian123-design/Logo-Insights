@@ -1,0 +1,59 @@
+name: DIVYORA Hostinger production build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - divyora/hostinger-production
+    paths:
+      - "artifacts/divyora/**"
+      - ".github/workflows/divyora-hostinger-build.yml"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build DIVYORA
+        run: pnpm --filter @workspace/divyora build
+
+      - name: Verify deployable homepage and assets
+        run: |
+          test -s artifacts/divyora/dist/index.html
+          test -d artifacts/divyora/dist/assets
+          test -s artifacts/divyora/dist/.htaccess
+          echo "DIVYORA static build is ready for Hostinger."
+
+      - name: Package deployment
+        run: |
+          cd artifacts/divyora/dist
+          zip -r ../../../divyora-hostinger-production.zip .
+
+      - name: Upload production package
+        uses: actions/upload-artifact@v4
+        with:
+          name: divyora-hostinger-production
+          path: divyora-hostinger-production.zip
+          if-no-files-found: error
+          retention-days: 14
