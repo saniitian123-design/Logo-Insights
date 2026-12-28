@@ -1,0 +1,7 @@
+Options -MultiViews
+RewriteEngine On
+
+# Serve real files and directories directly; route app paths to React.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
