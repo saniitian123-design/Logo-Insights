@@ -35,6 +35,9 @@ jobs:
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Type-check DIVYORA
+        run: pnpm --filter @workspace/divyora typecheck
+
       - name: Build DIVYORA
         run: pnpm --filter @workspace/divyora build
 
