@@ -1,4 +1,5 @@
 name: DIVYORA Hostinger production build
+# Builds the React storefront and packages the companion WooCommerce plugin.
 
 on:
   workflow_dispatch:
