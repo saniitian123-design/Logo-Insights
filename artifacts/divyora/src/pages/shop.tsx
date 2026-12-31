@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode, type FormEvent } from "react";
 import { Link, useLocation } from "wouter";
 import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, CreditCard, ShieldCheck } from "lucide-react";
 import { formatStorePrice, storeApi, type StoreProduct } from "../store/api";
@@ -7,7 +7,7 @@ import { useStoreCart } from "../store/cart-context";
 type Address = { first_name: string; last_name: string; address_1: string; address_2: string; city: string; state: string; postcode: string; country: string; email: string; phone: string };
 const emptyAddress: Address = { first_name:"", last_name:"", address_1:"", address_2:"", city:"", state:"", postcode:"", country:"IN", email:"", phone:"" };
 
-function StoreNotice({ children }: { children: React.ReactNode }) {
+function StoreNotice({ children }: { children: ReactNode }) {
   return <div className="border border-primary/30 bg-primary/5 text-primary px-5 py-4 text-sm">{children}</div>;
 }
 
@@ -45,7 +45,7 @@ export default function ShopPage({ mode = "shop" }: { mode?: "shop" | "cart" | "
     catch (e) { setNotice(e instanceof Error ? e.message : "Could not add this item."); }
     finally { setBusyId(null); }
   }
-  async function placeOrder(event: React.FormEvent) {
+  async function placeOrder(event: FormEvent) {
     event.preventDefault(); setPlacingOrder(true); setNotice("");
     try {
       const payload = {
