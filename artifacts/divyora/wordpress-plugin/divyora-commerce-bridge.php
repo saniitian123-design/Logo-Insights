@@ -162,3 +162,36 @@ add_action( 'woocommerce_cart_calculate_fees', function ( $cart ) {
 		$cart->add_fee( __( 'Cash on Delivery handling', 'divyora-commerce-bridge' ), $fee_each * $quantity, false );
 	}
 }, 20 );
+
+/**
+ * Safety net for the WooCommerce Store API checkout: ensure the COD fee is
+ * present on the saved order even if a cart session did not recalculate it.
+ */
+add_action( 'woocommerce_store_api_checkout_update_order_from_request', function ( $order, $request ) {
+	if ( ! $order instanceof WC_Order || 'cod' !== $order->get_payment_method() ) {
+		return;
+	}
+	foreach ( $order->get_items( 'fee' ) as $existing_fee ) {
+		if ( 'Cash on Delivery handling' === $existing_fee->get_name() ) {
+			return;
+		}
+	}
+	$settings = get_option( 'woocommerce_divyora_upi_settings', array() );
+	$fee_each = isset( $settings['cod_fee_per_item'] ) ? max( 0, (float) $settings['cod_fee_per_item'] ) : 10;
+	$quantity = 0;
+	foreach ( $order->get_items( 'line_item' ) as $line_item ) {
+		$quantity += max( 0, (int) $line_item->get_quantity() );
+	}
+	$fee_total = $fee_each * $quantity;
+	if ( $fee_total > 0 ) {
+		$fee_item = new WC_Order_Item_Fee();
+		$fee_item->set_name( 'Cash on Delivery handling' );
+		$fee_item->set_amount( $fee_total );
+		$fee_item->set_total( $fee_total );
+		$fee_item->set_tax_status( 'none' );
+		$order->add_item( $fee_item );
+		$order->calculate_totals( false );
+		$order->save();
+	}
+}, 10, 2 );
+
