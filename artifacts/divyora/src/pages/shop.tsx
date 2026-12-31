@@ -20,7 +20,7 @@ export default function ShopPage({ mode = "shop" }: { mode?: "shop" | "cart" | "
   const [loading, setLoading] = useState(true);
   const [notice, setNotice] = useState("");
   const [busyId, setBusyId] = useState<number | null>(null);
-  const [payment, setPayment] = useState<"bacs" | "cod">("bacs");
+  const [payment, setPayment] = useState<"divyora_upi" | "cod">("divyora_upi");
   const [address, setAddress] = useState<Address>(emptyAddress);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [order, setOrder] = useState<any>(null);
@@ -117,7 +117,7 @@ export default function ShopPage({ mode = "shop" }: { mode?: "shop" | "cart" | "
                 {(["first_name","last_name","email","phone","address_1","address_2","city","state","postcode"] as (keyof Address)[]).map(key => <label key={key} className={`block ${key==="address_1"||key==="address_2"?"sm:col-span-2":""}`}><span className="block text-xs uppercase tracking-widest text-muted-foreground mb-2">{key.replace("_"," ")}</span><input required={key!=="address_2"} type={key==="email"?"email":"text"} value={address[key]} onChange={e=>setAddress(a=>({...a,[key]:e.target.value}))} className="w-full bg-transparent border border-border px-4 py-3 outline-none focus:border-primary"/></label>)}
               </div><p className="text-xs text-muted-foreground mt-4">Country: India</p></section>
               <section className="border border-border p-6 md:p-8"><h2 className="font-serif text-2xl mb-6">Payment method</h2><div className="space-y-3">
-                <label className={`flex gap-4 border p-4 cursor-pointer ${payment==="bacs"?"border-primary bg-primary/5":"border-border"}`}><input type="radio" checked={payment==="divyora_upi"} onChange={()=>setPayment("bacs")}/><div><strong className="block">UPI / Bank transfer</strong><span className="text-sm text-muted-foreground">Pay using the DIVYORA UPI instructions shown after placing your order. Your order stays on hold until payment is verified.</span></div><CreditCard className="ml-auto text-primary"/></label>
+                <label className={`flex gap-4 border p-4 cursor-pointer ${payment==="divyora_upi"?"border-primary bg-primary/5":"border-border"}`}><input type="radio" checked={payment==="divyora_upi"} onChange={()=>setPayment("divyora_upi")}/><div><strong className="block">Pay by UPI</strong><span className="text-sm text-muted-foreground">Pay to 8420446661@pthdfc. Your order stays on hold until DIVYORA verifies the payment.</span></div><CreditCard className="ml-auto text-primary"/></label>
                 <label className={`flex gap-4 border p-4 cursor-pointer ${payment==="cod"?"border-primary bg-primary/5":"border-border"}`}><input type="radio" checked={payment==="cod"} onChange={()=>setPayment("cod")}/><div><strong className="block">Cash on Delivery</strong><span className="text-sm text-muted-foreground">Pay when your order arrives. No additional COD handling fee.</span></div><Truck className="ml-auto text-primary"/></label>
               </div></section>
             </div>
