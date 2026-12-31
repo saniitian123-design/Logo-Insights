@@ -35,6 +35,7 @@ add_filter( 'rest_pre_serve_request', function ( $served, $result, $request, $se
 		header( 'Access-Control-Allow-Origin: ' . $origin );
 		header( 'Vary: Origin', false );
 		header( 'Access-Control-Allow-Credentials: true' );
+		header( 'Access-Control-Allow-Methods: GET, POST, OPTIONS' );
 		header( 'Access-Control-Expose-Headers: Nonce, X-WC-Store-API-Nonce, Cart-Token, X-WC-Store-API-Nonce' );
 	}
 	return $served;
@@ -46,6 +47,8 @@ add_action( 'plugins_loaded', function () {
 	}
 
 	class WC_Gateway_Divyora_UPI extends WC_Payment_Gateway {
+		public $upi_id;
+
 		public function __construct() {
 			$this->id                 = 'divyora_upi';
 			$this->method_title       = 'DIVYORA UPI';
