@@ -6,9 +6,9 @@ export default function HeroSection() {
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src="/assets/divyora-banner.jpeg" 
-          alt="DIVYORA Luxury" 
+        <img
+          src="/assets/divyora-homepage-bg.jpg"
+          alt="DIVYORA luxury Indian bridal editorial"
           className="w-full h-full object-cover opacity-40 object-center mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
@@ -22,14 +22,14 @@ export default function HeroSection() {
           transition={{ duration: 1.5, ease: "easeOut", delay: 2.5 }}
           className="w-20 h-20 md:w-32 md:h-32 rounded-full overflow-hidden border border-primary/40 mb-8 gold-glow"
         >
-          <img 
-            src="/assets/divyora-logo.jpeg" 
-            alt="DIVYORA" 
+          <img
+            src="/assets/divyora-logo.jpeg"
+            alt="DIVYORA"
             className="w-full h-full object-cover"
           />
         </motion.div>
 
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 2.8, ease: [0.22, 1, 0.36, 1] }}
@@ -38,7 +38,7 @@ export default function HeroSection() {
           Timeless Beauty.<br className="hidden md:block" /> Rare Elegance.
         </motion.h1>
 
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 3.2, ease: "easeOut" }}
@@ -47,7 +47,7 @@ export default function HeroSection() {
           Curating the rare. Where Royal Indian Heritage meets Artificial Intelligence.
         </motion.p>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 3.5, ease: "easeOut" }}
@@ -58,7 +58,7 @@ export default function HeroSection() {
             <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-in-out"></div>
           </a>
-          
+
           <a href="#ai-studio" className="group px-8 py-4 bg-transparent border border-primary/40 text-primary font-sans uppercase tracking-widest text-sm flex items-center gap-3 hover:border-primary transition-colors w-full sm:w-auto justify-center">
             <Sparkles className="w-4 h-4 group-hover:scale-110 transition-transform text-primary" />
             <span>Enter AI Studio</span>
@@ -67,7 +67,7 @@ export default function HeroSection() {
       </div>
 
       {/* Scroll indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 4, duration: 1 }}
@@ -75,7 +75,7 @@ export default function HeroSection() {
       >
         <span className="text-[10px] uppercase tracking-widest text-primary/60 font-sans">Scroll</span>
         <div className="w-[1px] h-16 bg-gradient-to-b from-primary/60 to-transparent overflow-hidden">
-          <motion.div 
+          <motion.div
             animate={{ y: [0, 64] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
             className="w-full h-1/2 bg-primary"
