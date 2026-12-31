@@ -4,6 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import ShopPage from "@/pages/shop";
+import { StoreCartProvider } from "@/store/cart-context";
 import LuxuryCursor from "@/components/ui/luxury-cursor";
 import ParticleBackground from "@/components/ui/particle-background";
 import LoadingScreen from "@/components/ui/loading-screen";
@@ -16,6 +18,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/shop">{() => <ShopPage mode="shop" />}</Route>
+      <Route path="/cart">{() => <ShopPage mode="cart" />}</Route>
+      <Route path="/checkout">{() => <ShopPage mode="checkout" />}</Route>
       <Route component={NotFound} />
     </Switch>
   );
@@ -24,19 +29,21 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <LoadingScreen />
-        <LuxuryCursor />
-        <ParticleBackground />
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Navbar />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <StoreCartProvider>
+        <TooltipProvider>
+          <LoadingScreen />
+          <LuxuryCursor />
+          <ParticleBackground />
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Navbar />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </StoreCartProvider>
     </QueryClientProvider>
   );
 }
