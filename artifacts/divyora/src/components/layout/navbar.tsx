@@ -2,8 +2,11 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X, Search, ShoppingBag, User } from "lucide-react";
+import { useStoreCart } from "@/store/cart-context";
 
 export default function Navbar() {
+  const { cart } = useStoreCart();
+  const cartCount = cart?.items_count ?? 0;
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
@@ -16,6 +19,7 @@ export default function Navbar() {
     { name: "Collections", href: "#collections" },
     { name: "Sarees", href: "#sarees" },
     { name: "Jewellery", href: "#jewellery" },
+    { name: "Shop", href: "/shop" },
     { name: "AI Studio", href: "#ai-studio" },
     { name: "Beauty", href: "#skincare" },
   ];
@@ -87,18 +91,19 @@ export default function Navbar() {
               <button className="text-foreground/80 hover:text-primary transition-colors">
                 <User className="w-5 h-5" />
               </button>
-              <button className="text-foreground/80 hover:text-primary transition-colors relative">
+              <Link href="/cart" aria-label={`Shopping bag with ${cartCount} items`} className="text-foreground/80 hover:text-primary transition-colors relative">
                 <ShoppingBag className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-primary rounded-full flex items-center justify-center text-[8px] text-primary-foreground font-bold">0</span>
-              </button>
+                {cartCount > 0 && <span className="absolute -top-2 -right-2 min-w-4 h-4 px-1 bg-primary rounded-full flex items-center justify-center text-[9px] text-primary-foreground font-bold">{cartCount}</span>}
+              </Link>
             </div>
           </div>
 
           {/* Mobile Icons */}
           <div className="flex md:hidden items-center space-x-4">
-            <button className="text-foreground/80 hover:text-primary">
+            <Link href="/cart" className="text-foreground/80 hover:text-primary relative" aria-label="Shopping bag">
               <ShoppingBag className="w-5 h-5" />
-            </button>
+              {cartCount > 0 && <span className="absolute -top-2 -right-2 min-w-4 h-4 px-1 bg-primary rounded-full flex items-center justify-center text-[9px] text-primary-foreground font-bold">{cartCount}</span>}
+            </Link>
           </div>
         </div>
       </motion.nav>
