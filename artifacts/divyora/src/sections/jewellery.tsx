@@ -20,7 +20,7 @@ export default function JewellerySection() {
             The <span className="italic gold-text-gradient">Royal Vault</span>
           </h2>
           <p className="text-muted-foreground font-sans text-lg font-light">
-            Heirloom pieces crafted by master artisans using centuries-old techniques.
+            Heirloom pieces crafted by master artisans using centuries-old techniques. These visuals are editorial previews; shop for current products, prices and availability in the live store.
           </p>
         </div>
 
@@ -45,24 +45,24 @@ export default function JewellerySection() {
                 />
                 
                 <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
-                  <button className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform shadow-[0_0_20px_rgba(201,168,76,0.4)]">
+                  <a href="/shop" aria-label="Shop DIVYORA jewellery" className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform shadow-[0_0_20px_rgba(201,168,76,0.4)]">
                     <ShoppingBag className="w-5 h-5" />
-                  </button>
+                  </a>
                 </div>
               </div>
               
               <div className="text-center">
                 <h3 className="font-serif text-lg text-foreground mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
-                <p className="font-sans text-sm text-primary tracking-widest">{product.price}</p>
+                <p className="font-sans text-sm text-primary tracking-widest">Explore live collection</p>
               </div>
             </motion.div>
           ))}
         </div>
         
         <div className="text-center mt-16">
-          <button className="px-8 py-3 border border-primary/40 text-primary font-sans uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300">
-            View Vault Collection
-          </button>
+          <a href="/shop" className="inline-flex px-8 py-3 border border-primary/40 text-primary font-sans uppercase tracking-widest text-sm hover:bg-primary hover:text-primary-foreground transition-all duration-300">
+            Shop the live collection
+          </a>
         </div>
       </div>
     </section>
