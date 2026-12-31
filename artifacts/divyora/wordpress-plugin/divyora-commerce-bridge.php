@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter( 'rest_allowed_cors_origins', function ( $origins ) {
+add_filter( 'allowed_http_origins', function ( $origins ) {
 	$origins[] = 'https://divyora.in';
 	$origins[] = 'https://www.divyora.in';
 	return array_values( array_unique( $origins ) );
