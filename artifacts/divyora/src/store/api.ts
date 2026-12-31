@@ -11,14 +11,19 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   const headers = new Headers(options.headers || {});
   headers.set("Accept", "application/json");
   if (options.body) headers.set("Content-Type", "application/json");
-  if (storeNonce) headers.set("Nonce", storeNonce);
-  if (storeNonce) headers.set("X-WC-Store-API-Nonce", storeNonce);
+  if (storeNonce) {
+    headers.set("Nonce", storeNonce);
+    headers.set("X-WC-Store-API-Nonce", storeNonce);
+  }
   const response = await fetch(`${STORE_API_URL}${path}`, { ...options, headers, credentials: "include" });
   const nextNonce = response.headers.get("Nonce") || response.headers.get("X-WC-Store-API-Nonce");
   if (nextNonce) storeNonce = nextNonce;
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const message = data?.message || data?.data?.message || `Store request failed (${response.status})`;
+    if (response.status === 404) {
+      throw new Error("WooCommerce Store API was not found at shop.divyora.in. Install and activate WooCommerce and the DIVYORA Commerce Bridge plugin on that store first.");
+    }
     throw new Error(message);
   }
   return data as T;
