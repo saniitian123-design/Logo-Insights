@@ -57,6 +57,7 @@ add_action( 'rest_api_init', function() {
             header( 'Access-Control-Allow-Credentials: true' );
             header( 'Access-Control-Allow-Headers: Authorization, Content-Type, Nonce, X-WC-Store-API-Nonce, Cart-Token' );
             header( 'Access-Control-Allow-Methods: GET, POST, OPTIONS' );
+            header( 'Access-Control-Expose-Headers: Nonce, Cart-Token' );
             header( 'Vary: Origin', false );
         }
         return $served;
