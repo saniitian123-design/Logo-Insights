@@ -32,11 +32,20 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Set up PHP for plugin validation
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
       - name: Install locked dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Type-check DIVYORA
         run: pnpm --filter @workspace/divyora typecheck
+
+      - name: Validate WooCommerce plugin syntax
+        run: php -l artifacts/divyora/wordpress-plugin/divyora-commerce-bridge.php
 
       - name: Build DIVYORA
         run: pnpm --filter @workspace/divyora build
@@ -48,15 +57,30 @@ jobs:
           test -s artifacts/divyora/dist/.htaccess
           echo "DIVYORA static build is ready for Hostinger."
 
-      - name: Package deployment
+      - name: Package frontend deployment
         run: |
           cd artifacts/divyora/dist
           zip -r ../../../divyora-hostinger-production.zip .
 
-      - name: Upload production package
+      - name: Package WooCommerce plugin
+        run: |
+          mkdir -p plugin-build/divyora-commerce-bridge
+          cp artifacts/divyora/wordpress-plugin/divyora-commerce-bridge.php plugin-build/divyora-commerce-bridge/
+          cd plugin-build
+          zip -r ../divyora-commerce-bridge.zip divyora-commerce-bridge
+
+      - name: Upload frontend production package
         uses: actions/upload-artifact@v4
         with:
           name: divyora-hostinger-production
           path: divyora-hostinger-production.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload WooCommerce plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: divyora-woocommerce-plugin
+          path: divyora-commerce-bridge.zip
           if-no-files-found: error
           retention-days: 14
