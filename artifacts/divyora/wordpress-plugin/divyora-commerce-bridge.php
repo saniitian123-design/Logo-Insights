@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: DIVYORA Commerce Bridge
- * Description: Manual UPI gateway and per-item Cash on Delivery fee for the DIVYORA WooCommerce storefront.
+ * Description: Manual UPI gateway for the DIVYORA WooCommerce storefront.
  * Version: 1.0.0
  * Author: DIVYORA
  * Requires Plugins: woocommerce
