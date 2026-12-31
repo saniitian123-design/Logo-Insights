@@ -25,9 +25,10 @@ export default function SareeCollections() {
             <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl">
               Six Yards of <span className="italic gold-text-gradient">Heritage</span>
             </h2>
+            <p className="text-muted-foreground mt-4 max-w-xl">Editorial previews from our saree world. Current products, prices and stock are listed in the live DIVYORA store.</p>
           </div>
-          <a href="#" className="font-sans text-sm uppercase tracking-widest text-foreground hover:text-primary transition-colors border-b border-primary/30 hover:border-primary pb-1">
-            View All Drapes
+          <a href="/shop" className="font-sans text-sm uppercase tracking-widest text-foreground hover:text-primary transition-colors border-b border-primary/30 hover:border-primary pb-1">
+            Shop all products
           </a>
         </div>
 
@@ -69,16 +70,16 @@ export default function SareeCollections() {
                 
                 {/* Hover overlay with Add to Cart */}
                 <div className="absolute inset-0 bg-background/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                  <button className="bg-primary text-primary-foreground font-sans uppercase tracking-widest text-xs px-6 py-3 flex items-center gap-2 translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary/90">
+                  <a href="/shop" className="bg-primary text-primary-foreground font-sans uppercase tracking-widest text-xs px-6 py-3 flex items-center gap-2 translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary/90">
                     <ShoppingBag className="w-4 h-4" />
-                    Add to Cart
-                  </button>
+                    Shop live products
+                  </a>
                 </div>
               </div>
               
               <div className="text-center px-4">
                 <h3 className="font-serif text-xl text-foreground mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
-                <p className="font-sans text-muted-foreground tracking-wider">{product.price}</p>
+                <p className="font-sans text-muted-foreground tracking-wider">Explore live collection</p>
               </div>
             </motion.div>
           ))}
