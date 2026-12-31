@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { ShoppingBag } from "lucide-react";
@@ -72,7 +72,7 @@ export default function StoreProductShowcase({ title, accent, eyebrow, categoryT
           : <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {products.map((product, index) => (
               <motion.article key={product.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="group">
-                <Link href={product.permalink || "/shop"} className="block">
+                <Link href="/shop" className="block">
                   <div className="aspect-[4/5] overflow-hidden bg-card border border-border relative">
                     {product.images?.[0]?.src
                       ? <img src={product.images[0].src} alt={product.images[0].alt || product.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
