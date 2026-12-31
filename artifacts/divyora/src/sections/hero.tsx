@@ -7,8 +7,8 @@ export default function HeroSection() {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="/assets/divyora-homepage-bg.jpg"
-          alt="DIVYORA luxury Indian bridal editorial"
+          src="/assets/divyora-banner.jpeg"
+          alt="DIVYORA Luxury"
           className="w-full h-full object-cover opacity-40 object-center mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background"></div>
